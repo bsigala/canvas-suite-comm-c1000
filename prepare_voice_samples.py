@@ -13,7 +13,7 @@ the instructor's voice is strong (verified via silencedetect/volumedetect).
 import os
 import subprocess
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 RAW_DIR = os.path.join(BASE_DIR, "Audio_Assets", "voice_samples", "raw")
 CLEAN_DIR = os.path.join(BASE_DIR, "Audio_Assets", "voice_samples", "clean")
 os.makedirs(CLEAN_DIR, exist_ok=True)

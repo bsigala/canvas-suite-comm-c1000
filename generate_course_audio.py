@@ -12,7 +12,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 AUDIO_DIR = os.path.join(BASE_DIR, "Audio_Assets")
 os.makedirs(AUDIO_DIR, exist_ok=True)
 
@@ -36,7 +36,7 @@ def load_keys_from_env():
     
     # Try reading from genkit-huggingface-project/.env as fallback only if missing
     if not gemini_key or not eleven_key:
-        env_path = "/Users/benjaminsigala/genkit-huggingface-project/.env"
+        env_path = os.environ.get("CANVAS_SUITE_ENV_FILE", os.path.expanduser("~/genkit-huggingface-project/.env"))
         if os.path.exists(env_path):
             with open(env_path, "r") as f:
                 for line in f:

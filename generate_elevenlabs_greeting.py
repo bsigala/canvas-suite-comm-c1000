@@ -22,7 +22,7 @@ import base64
 import subprocess
 import urllib.request
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 AUDIO_DIR = os.path.join(BASE_DIR, "Audio_Assets")
 os.makedirs(AUDIO_DIR, exist_ok=True)
 
@@ -38,35 +38,10 @@ MAC_VOICE = "Ava"
 # ---------------------------------------------------------------------------
 # Greeting scripts
 # ---------------------------------------------------------------------------
-GREETINGS = [
-    {
-        "slug": "course_welcome_greeting",
-        "label": "Full Course Welcome (Hero)",
-        "script": (
-            "Hello, and welcome to COMM C1000: Public Speaking. "
-            "I'm your instructor, Mr. Benjamin Sigala, and I am genuinely thrilled to have you in our digital public speaking studio. "
-            "If you arrived here with butterflies in your stomach, or even a deep dread of presenting, take a breath: you are in exactly the right place. "
-            "Over the next sixteen weeks we're going to transform that apprehension into a calm, grounded, and confident voice. "
-            "This is a Zero Textbook Cost course, which means every reading lives online and is completely free — no textbook purchases, ever. "
-            "We'll begin by measuring your public speaking anxiety with the PRPSA, then build somatic control through diaphragmatic breathing, "
-            "and move step by step through four major speeches: an introductory speech, a research-backed informative speech, "
-            "a persuasive policy speech built on Monroe's Motivated Sequence, and a ceremonial speech to close the semester. "
-            "Along the way you'll learn to cite sources out loud, design visual aids that don't overload the brain, and give peer feedback that actually helps. "
-            "My promise to you is regular video touchpoints every single week, fast responses to your messages, and a classroom built on respect, curiosity, and courage. "
-            "Welcome to our classroom journey. Let's make this an extraordinary and transformative semester."
-        ),
-    },
-    {
-        "slug": "opening_announcement_greeting",
-        "label": "Opening Announcement (Short Teaser)",
-        "script": (
-            "Hey there, COMM C1000 scholars — Mr. Sigala here with a quick hello. "
-            "The course is officially open, and your very first move is simple: read the syllabus, take the PRPSA anxiety baseline, "
-            "and complete the orientation scavenger hunt. Everything is free, everything is in Canvas, and I'll be right here with you every step of the way. "
-            "Let's get started!"
-        ),
-    },
-]
+# Scripts live in course_data.py (single source of truth) so transcripts
+# and audio always match.
+from course_data import GREETINGS
+from transcripts import transcript_details
 
 
 # ---------------------------------------------------------------------------
@@ -76,7 +51,7 @@ def load_eleven_key():
     api_key = os.environ.get("ELEVENLABS_API_KEY")
     if api_key:
         return api_key
-    env_path = "/Users/benjaminsigala/genkit-huggingface-project/.env"
+    env_path = os.environ.get("CANVAS_SUITE_ENV_FILE", os.path.expanduser("~/genkit-huggingface-project/.env"))
     if os.path.exists(env_path):
         with open(env_path, "r") as f:
             for line in f:
@@ -89,7 +64,7 @@ def load_gemini_key():
     api_key = os.environ.get("GOOGLE_GENAI_API_KEY")
     if api_key:
         return api_key
-    env_path = "/Users/benjaminsigala/genkit-huggingface-project/.env"
+    env_path = os.environ.get("CANVAS_SUITE_ENV_FILE", os.path.expanduser("~/genkit-huggingface-project/.env"))
     if os.path.exists(env_path):
         with open(env_path, "r") as f:
             for line in f:
@@ -205,8 +180,12 @@ def to_m4a(mp3_path):
     return m4a_path if res.returncode == 0 and os.path.exists(m4a_path) else None
 
 
-def write_player_html(slug, label, mp3_filename, m4a_filename):
-    """Canvas-compatible HTML5 audio player embed (paste into RCE HTML editor)."""
+def write_player_html(slug, label, mp3_filename, m4a_filename, script=None):
+    """Canvas-compatible HTML5 audio player embed (paste into RCE HTML editor).
+
+    When a script is given, a collapsible transcript is included under the player.
+    """
+    transcript = transcript_details(script, label, "somatic") if script else ""
     html = f"""<!-- {label} — paste this into the Canvas Rich Content Editor's HTML view -->
 <div style="max-width:720px; margin:0 auto; padding:18px 20px; background:#080C14; border:1px solid rgba(217,119,6,.3); border-radius:12px; font-family:Inter,-apple-system,sans-serif;">
   <p style="margin:0 0 10px 0; color:#FBBF24; font-weight:600; font-size:0.9rem; letter-spacing:.04em;">🎙️ {label} — Mr. Benjamin Sigala</p>
@@ -215,7 +194,7 @@ def write_player_html(slug, label, mp3_filename, m4a_filename):
     <source src="{mp3_filename}" type="audio/mpeg">
     Your browser does not support the audio element.
   </audio>
-  <p style="margin:10px 0 0 0; color:#94A3B8; font-size:0.75rem;">Upload the matching MP3/M4A file to Canvas Files, then update the <code>src</code> above to the file's URL.</p>
+{transcript}  <p style="margin:10px 0 0 0; color:#94A3B8; font-size:0.75rem;">Upload the matching MP3/M4A file to Canvas Files, then update the <code>src</code> above to the file's URL.</p>
 </div>
 """
     path = os.path.join(AUDIO_DIR, f"{slug}.player.html")
@@ -264,6 +243,7 @@ def main():
             slug, g["label"],
             f"{slug}.mp3",
             f"{slug}.m4a" if m4a_path else f"{slug}.mp3",
+            script=g["script"],
         )
 
         size_kb = os.path.getsize(mp3_path) / 1024
@@ -278,7 +258,7 @@ def main():
     if not eleven_key:
         print("\nTo re-render with ElevenLabs' George voice:")
         print("  export ELEVENLABS_API_KEY=your_key_here")
-        print("  python3 /Users/benjaminsigala/Canvas_Suite/generate_elevenlabs_greeting.py")
+        print("  python3 generate_elevenlabs_greeting.py")
 
 
 if __name__ == "__main__":

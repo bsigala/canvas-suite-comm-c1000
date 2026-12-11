@@ -10,7 +10,7 @@ import json
 import requests
 
 API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
-VOICE_DIR = "/Users/benjaminsigala/Canvas_Suite/Studio_Clean_Samples"
+VOICE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Studio_Clean_Samples")
 
 SAMPLE_FILES = [
     os.path.join(VOICE_DIR, "benjamin_sigala_studio_clean_sample_1.mp3"),
@@ -48,7 +48,7 @@ def clone_voice():
         print(f"🔑 Voice ID: {voice_id}")
         
         # Save voice_id locally
-        with open("/Users/benjaminsigala/Canvas_Suite/cloned_voice_id.txt", "w") as f:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cloned_voice_id.txt"), "w") as f:
             f.write(voice_id)
         return voice_id
     else:

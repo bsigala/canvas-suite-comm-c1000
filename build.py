@@ -26,14 +26,16 @@ def main():
     for line in cd.verify():
         print("        " + line)
 
+    run("transcripts (audio + video)", "generate_transcripts.py")
     run("individual pages", "generate_individual_pages.py")
     run("rubric pages", "generate_rubric_pages.py")
-    run("canvas cartridge (pages + assignments + audio)", "generate_canvas_cartridge.py")
-
     if "--all" in sys.argv:
         run("quiz QTI (chapters 1-5)", "generate_comm_c1000_quizzes.py")
         run("quiz QTI (chapters 6-16)", "generate_quizzes_ch6_16.py")
         run("weekly audio touchpoints (TTS)", "generate_course_audio.py")
+
+    # Package last, so it bundles whatever audio the steps above produced
+    run("canvas cartridge (pages + assignments + audio)", "generate_canvas_cartridge.py")
 
     print("\n[build] done")
 

@@ -2,7 +2,7 @@ import os
 import shutil
 
 # Directories
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDIVIDUAL_PAGES_DIR = os.path.join(BASE_DIR, "Individual_Pages")
 EDITORIAL_DIR = os.path.join(INDIVIDUAL_PAGES_DIR, "Warm_Editorial")
 SOMATIC_DIR = os.path.join(INDIVIDUAL_PAGES_DIR, "Acoustic_Somatic")
@@ -16,6 +16,7 @@ os.makedirs(SOMATIC_DIR, exist_ok=True)
 # --------------------------------------------------------------------------------
 
 import course_data
+from transcripts import transcript_details
 
 weekly_data = course_data.WEEKS
 discussion_data = course_data.DISCUSSIONS
@@ -342,6 +343,8 @@ for week in weekly_data:
     title = week["title"]
     intent = week["intent"]
     script = week["page_script"]
+    transcript_ed = transcript_details(week["audio_script"], f"Week {wn} Instructor Overview", "editorial")
+    transcript_som = transcript_details(week["audio_script"], f"Week {wn} Instructor Overview", "somatic")
     reading = week["reading"]
     
     # Render deliverables checklist
@@ -368,7 +371,7 @@ for week in weekly_data:
                     <source src="../../Audio_Assets/week_{wn:02d}_rsi_touchpoint.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
-            </div>
+{transcript_ed}            </div>
             
             <div class="quote-panel">
                 "{script}"
@@ -410,7 +413,7 @@ for week in weekly_data:
                     <source src="../../Audio_Assets/week_{wn:02d}_rsi_touchpoint.mp3" type="audio/mpeg">
                     Your browser does not support the audio element.
                 </audio>
-            </div>
+{transcript_som}            </div>
             
             <div class="quote-panel">
                 "{script}"

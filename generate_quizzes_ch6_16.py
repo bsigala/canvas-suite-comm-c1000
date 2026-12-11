@@ -14,7 +14,7 @@ import zipfile
 import os
 import uuid
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ZIP_PATH = os.path.join(BASE_DIR, "COMM_C1000_Chapters_6-16_Quiz_QTI.zip")
 
 
