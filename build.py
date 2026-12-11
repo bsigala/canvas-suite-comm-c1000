@@ -26,6 +26,7 @@ def main():
     for line in cd.verify():
         print("        " + line)
 
+    run("transcripts (audio + video)", "generate_transcripts.py")
     run("individual pages", "generate_individual_pages.py")
     run("rubric pages", "generate_rubric_pages.py")
     run("canvas cartridge (pages + assignments + audio)", "generate_canvas_cartridge.py")

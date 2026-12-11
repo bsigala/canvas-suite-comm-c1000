@@ -21,7 +21,7 @@ import urllib.request
 import urllib.error
 import uuid
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CLEAN_DIR = os.path.join(BASE_DIR, "Audio_Assets", "voice_samples", "clean")
 AUDIO_DIR = os.path.join(BASE_DIR, "Audio_Assets")
 VOICE_ID_FILE = os.path.join(BASE_DIR, "cloned_voice_id.json")
@@ -199,7 +199,7 @@ def load_api_key():
     api_key = os.environ.get("ELEVENLABS_API_KEY")
     if api_key:
         return api_key
-    env_path = "/Users/benjaminsigala/genkit-huggingface-project/.env"
+    env_path = os.environ.get("CANVAS_SUITE_ENV_FILE", os.path.expanduser("~/genkit-huggingface-project/.env"))
     if os.path.exists(env_path):
         with open(env_path, "r") as f:
             for line in f:
@@ -215,7 +215,7 @@ def main():
         print("  Add this line to ~/genkit-huggingface-project/.env (next to GOOGLE_GENAI_API_KEY):")
         print("    ELEVENLABS_API_KEY=sk_...")
         print("  Then re-run:")
-        print("    python3 /Users/benjaminsigala/Canvas_Suite/clone_voice_and_regenerate.py")
+        print("    python3 clone_voice_and_regenerate.py")
         return 1
 
     # Reuse cached voice_id if we've already cloned once.

@@ -13,7 +13,9 @@ import subprocess
 import urllib.request
 import urllib.error
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+from course_data import WELCOME_VIDEO_SCRIPT
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def load_keys_from_env():
     # Prioritize the active environment variable first (verified to contain your valid working API key starting with 'AQ.')
@@ -22,7 +24,7 @@ def load_keys_from_env():
     
     # Try reading from genkit-huggingface-project/.env as fallback only if missing
     if not gemini_key or not eleven_key:
-        env_path = "/Users/benjaminsigala/genkit-huggingface-project/.env"
+        env_path = os.environ.get("CANVAS_SUITE_ENV_FILE", os.path.expanduser("~/genkit-huggingface-project/.env"))
         if os.path.exists(env_path):
             with open(env_path, "r") as f:
                 for line in f:
@@ -130,24 +132,9 @@ def synthesize_with_gemini(text, out_path, api_key, voice_name="Zubenelgenubi"):
 def main():
     gemini_key, eleven_key = load_keys_from_env()
     
-    welcome_speech = (
-        "Hello and welcome, everyone, to COMM C1000: Public Speaking. "
-        "I am your instructor, Mr. Benjamin Sigala, and I am absolutely thrilled to welcome you to our digital public speaking studio. "
-        "Whether you are entering our online classroom environment with butterflies in your stomach or an absolute dread of presenting, "
-        "I want to assure you: you are in the exact right place. "
-        "This course is a journey of self-discovery, and public speaking is a humbling, grounding, and deeply connecting common thread "
-        "that binds us all together. "
-        "Over the next 16 weeks, you will have a wide array of opportunities to not only deliver your thoughts but, very critically, "
-        "to get to know your classmates, share in their perspectives, and build an authentic, supportive community. "
-        "Together, we will explore the power of mindfulness—offering our focus, our diaphragmatic breathing, and our presence to the moment, "
-        "learning how to seamlessly transform communication anxiety into compelling, resonant public speaking. "
-        "We have an exciting run-down of the syllabus ahead, including hands-on, low-stakes introductory assignments, informative speeches, "
-        "persuasive policy briefs using Monroe's Motivated Sequence, and a final capstone speech of ceremonial elegance. "
-        "I am honored to walk this path of rhetorical growth and mindfulness with you. "
-        "Welcome to our classroom journey, and let's make this an extraordinary and transformative semester!"
-    )
+    welcome_speech = WELCOME_VIDEO_SCRIPT
 
-    audio_out_path = "/Users/benjaminsigala/Canvas_Suite/welcome_greeting.mp3"
+    audio_out_path = os.path.join(BASE_DIR, "welcome_greeting.mp3")
     voice_id = get_elevenlabs_voice_id()
     
     success = False
@@ -170,8 +157,8 @@ def main():
         exit(1)
 
     # Compile into synced MP4 video greeting using profile picture
-    image_path = "/Users/benjaminsigala/Downloads/Profile Picture Gemini Generated.jpeg"
-    output_video_path = "/Users/benjaminsigala/Canvas_Suite/Individual_Pages/welcome_greeting.mp4"
+    image_path = os.environ.get("WELCOME_VIDEO_IMAGE", os.path.expanduser("~/Downloads/Profile Picture Gemini Generated.jpeg"))
+    output_video_path = os.path.join(BASE_DIR, "Individual_Pages", "welcome_greeting.mp4")
 
     if not os.path.exists(image_path):
         print(f"Error: Profile picture not found at {image_path}")

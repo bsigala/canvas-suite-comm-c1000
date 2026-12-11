@@ -3,7 +3,7 @@ import os
 import uuid
 
 # Configuration
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ZIP_PATH = os.path.join(BASE_DIR, "COMM_C1000_Chapters_1-5_Quiz_QTI.zip")
 
 # --------------------------------------------------------------------------------

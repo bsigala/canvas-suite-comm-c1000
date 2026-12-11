@@ -9,7 +9,7 @@ import json
 import urllib.request
 
 CLOUD_RUN_LLM_URL = "https://ollama-tier3-bridge-1008787168399.us-central1.run.app/v1/chat/completions"
-AGENT_CONFIG_FILE = "/Users/benjaminsigala/Canvas_Suite/speech_coach_agent_config.json"
+AGENT_CONFIG_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "speech_coach_agent_config.json")
 
 agent_payload = {
     "name": "COMM C1000 AI Speech & Rhetoric Coach",

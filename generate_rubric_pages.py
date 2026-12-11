@@ -14,7 +14,7 @@ Point totals reconcile exactly with the COMM_C1000_MASTER_SYLLABUS.md
 
 import os
 
-BASE_DIR = "/Users/benjaminsigala/Canvas_Suite"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 INDIVIDUAL_PAGES_DIR = os.path.join(BASE_DIR, "Individual_Pages")
 EDITORIAL_DIR = os.path.join(INDIVIDUAL_PAGES_DIR, "Warm_Editorial")
 SOMATIC_DIR = os.path.join(INDIVIDUAL_PAGES_DIR, "Acoustic_Somatic")

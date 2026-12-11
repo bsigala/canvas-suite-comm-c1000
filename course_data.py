@@ -98,3 +98,55 @@ def verify():
     return ["rubric points: %d/%d" % (total, COURSE["total_points"]),
             "weeks: %d, rubrics: %d, assignments: %d, discussions: %d"
             % (len(WEEKS), len(RUBRICS), len(ASSIGNMENTS), len(DISCUSSIONS))]
+
+
+# ---------------------------------------------------------------------------
+# Greeting and welcome-video scripts (used for both TTS and transcripts)
+# ---------------------------------------------------------------------------
+GREETINGS = [
+    {
+        "slug": "course_welcome_greeting",
+        "label": "Full Course Welcome (Hero)",
+        "script": (
+            "Hello, and welcome to COMM C1000: Public Speaking. "
+            "I'm your instructor, Mr. Benjamin Sigala, and I am genuinely thrilled to have you in our digital public speaking studio. "
+            "If you arrived here with butterflies in your stomach, or even a deep dread of presenting, take a breath: you are in exactly the right place. "
+            "Over the next sixteen weeks we're going to transform that apprehension into a calm, grounded, and confident voice. "
+            "This is a Zero Textbook Cost course, which means every reading lives online and is completely free — no textbook purchases, ever. "
+            "We'll begin by measuring your public speaking anxiety with the PRPSA, then build somatic control through diaphragmatic breathing, "
+            "and move step by step through four major speeches: an introductory speech, a research-backed informative speech, "
+            "a persuasive policy speech built on Monroe's Motivated Sequence, and a ceremonial speech to close the semester. "
+            "Along the way you'll learn to cite sources out loud, design visual aids that don't overload the brain, and give peer feedback that actually helps. "
+            "My promise to you is regular video touchpoints every single week, fast responses to your messages, and a classroom built on respect, curiosity, and courage. "
+            "Welcome to our classroom journey. Let's make this an extraordinary and transformative semester."
+        ),
+    },
+    {
+        "slug": "opening_announcement_greeting",
+        "label": "Opening Announcement (Short Teaser)",
+        "script": (
+            "Hey there, COMM C1000 scholars — Mr. Sigala here with a quick hello. "
+            "The course is officially open, and your very first move is simple: read the syllabus, take the PRPSA anxiety baseline, "
+            "and complete the orientation scavenger hunt. Everything is free, everything is in Canvas, and I'll be right here with you every step of the way. "
+            "Let's get started!"
+        ),
+    },
+]
+
+
+WELCOME_VIDEO_SCRIPT = (
+    "Hello and welcome, everyone, to COMM C1000: Public Speaking. "
+    "I am your instructor, Mr. Benjamin Sigala, and I am absolutely thrilled to welcome you to our digital public speaking studio. "
+    "Whether you are entering our online classroom environment with butterflies in your stomach or an absolute dread of presenting, "
+    "I want to assure you: you are in the exact right place. "
+    "This course is a journey of self-discovery, and public speaking is a humbling, grounding, and deeply connecting common thread "
+    "that binds us all together. "
+    "Over the next 16 weeks, you will have a wide array of opportunities to not only deliver your thoughts but, very critically, "
+    "to get to know your classmates, share in their perspectives, and build an authentic, supportive community. "
+    "Together, we will explore the power of mindfulness—offering our focus, our diaphragmatic breathing, and our presence to the moment, "
+    "learning how to seamlessly transform communication anxiety into compelling, resonant public speaking. "
+    "We have an exciting run-down of the syllabus ahead, including hands-on, low-stakes introductory assignments, informative speeches, "
+    "persuasive policy briefs using Monroe's Motivated Sequence, and a final capstone speech of ceremonial elegance. "
+    "I am honored to walk this path of rhetorical growth and mindfulness with you. "
+    "Welcome to our classroom journey, and let's make this an extraordinary and transformative semester!"
+)
