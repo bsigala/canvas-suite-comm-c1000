@@ -62,7 +62,7 @@ This supports WCAG 2.1 SC 1.2.1 (audio-only content) and the POCR accessibility 
 ## Requirements
 
 - Python 3.9+ (standard library only for `build.py`, pages, rubrics, transcripts and the cartridge)
-- For audio (`build.py --all` and the voice tools): `ffmpeg`, plus an ElevenLabs and/or Google Gemini API key. The quiz QTI generators need no key.
+- For audio (`build.py --all` and the voice tools): `ffmpeg`, plus an ElevenLabs and/or Google Gemini API key. The Gemini fallback needs `pip install google-genai`, and `create_instant_voice_clone.py` needs `pip install requests`. The quiz QTI generators need no key.
 - Optional for checks: `playwright` to render pages headlessly
 
 ### Configuration
@@ -85,7 +85,7 @@ The package is built to be reused. To make it yours:
 1. **Edit `course_data.py`.** Change the 16 `WEEKS` (title, intent, reading, deliverables, page and audio scripts), the rubrics and points, the assignments, and the module layout. Update `GREETINGS` and `WELCOME_VIDEO_SCRIPT` with your own welcome.
 2. **Swap names and branding.** Search the HTML templates in `generate_individual_pages.py` and the root `*.html` pages for the instructor name and college, and replace them.
 3. **Rebuild.** Run `python3 build.py`. The point reconciliation tells you if your rubric totals do not add up.
-4. **Generate audio (optional).** Set an API key and run `python3 build.py --all`, or record your own and drop mp3/m4a files with the same names into `Audio_Assets/`. Transcripts regenerate from your scripts either way.
+4. **Generate audio (optional).** Whenever you change a script, re-record every affected file before importing, or students will hear old audio next to new transcripts. Set an API key and run `python3 build.py --all` for the weekly touchpoints; run `python3 generate_elevenlabs_greeting.py` and `python3 generate_welcome_video.py` for the greetings and welcome video. If you record your own, replace both the .mp3 and the .m4a with the same names in `Audio_Assets/`. Finish with `python3 build.py` so the cartridge bundles the new files. Transcripts regenerate from your scripts either way.
 5. **Import** `COMM_C1000_Course_Export.imscc` into a Canvas sandbox first, check it, then into your live shell.
 
 ## License

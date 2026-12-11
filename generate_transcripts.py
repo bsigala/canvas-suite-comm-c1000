@@ -48,6 +48,17 @@ def main():
         write_player_html(slug, g["label"], slug + ".mp3", m4a, script=g["script"])
     print("✓ Refreshed %d greeting player snippets with transcripts" % len(cd.GREETINGS))
 
+    # Cloned-voice greetings (made by clone_voice_and_regenerate.py) get the
+    # same treatment, keeping their *_cloned audio filenames.
+    cloned = [g for g in cd.GREETINGS if os.path.exists(os.path.join(AUDIO_DIR, g["slug"] + "_cloned.mp3"))]
+    if cloned:
+        from clone_voice_and_regenerate import write_player_html as write_cloned
+        for g in cloned:
+            slug = g["slug"] + "_cloned"
+            m4a = slug + ".m4a" if os.path.exists(os.path.join(AUDIO_DIR, slug + ".m4a")) else slug + ".mp3"
+            write_cloned(g["slug"], g["label"], slug + ".mp3", m4a, script=g["script"])
+        print("✓ Refreshed %d cloned-voice greeting snippets with transcripts" % len(cloned))
+
 
 if __name__ == "__main__":
     main()

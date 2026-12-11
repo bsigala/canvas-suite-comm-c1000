@@ -148,7 +148,9 @@ def to_m4a(mp3_path):
     return m4a_path if res.returncode == 0 and os.path.exists(m4a_path) else None
 
 
-def write_player_html(slug, label, mp3_filename, m4a_filename):
+def write_player_html(slug, label, mp3_filename, m4a_filename, script=None):
+    from transcripts import transcript_details
+    transcript = transcript_details(script, label, "somatic") if script else ""
     html = f"""<!-- {label} — CLONED instructor voice. Paste into Canvas RCE HTML editor -->
 <div style="max-width:720px; margin:0 auto; padding:18px 20px; background:#080C14; border:1px solid rgba(217,119,6,.3); border-radius:12px; font-family:Inter,-apple-system,sans-serif;">
   <p style="margin:0 0 10px 0; color:#FBBF24; font-weight:600; font-size:0.9rem; letter-spacing:.04em;">🎙️ {label} — Mr. Benjamin Sigala (cloned voice)</p>
@@ -156,7 +158,7 @@ def write_player_html(slug, label, mp3_filename, m4a_filename):
     <source src="{m4a_filename}" type="audio/mp4">
     <source src="{mp3_filename}" type="audio/mpeg">
   </audio>
-  <p style="margin:10px 0 0 0; color:#94A3B8; font-size:0.75rem;">Upload the MP3/M4A to Canvas Files, then point the <code>src</code> at the file URL.</p>
+{transcript}  <p style="margin:10px 0 0 0; color:#94A3B8; font-size:0.75rem;">Upload the MP3/M4A to Canvas Files, then point the <code>src</code> at the file URL.</p>
 </div>
 """
     with open(os.path.join(AUDIO_DIR, f"{slug}_cloned.player.html"), "w", encoding="utf-8") as f:
@@ -246,7 +248,7 @@ def main():
             print(f"   ⏭  {g['label']} (already rendered — skipping)"); skip += 1
         elif status == "ok":
             m4a_path = mp3_path.replace(".mp3", ".m4a")
-            write_player_html(slug, g["label"], f"{slug}_cloned.mp3", f"{slug}_cloned.m4a" if os.path.exists(m4a_path) else f"{slug}_cloned.mp3")
+            write_player_html(slug, g["label"], f"{slug}_cloned.mp3", f"{slug}_cloned.m4a" if os.path.exists(m4a_path) else f"{slug}_cloned.mp3", script=g["script"])
             print(f"   ✓ {slug}_cloned.mp3 ({os.path.getsize(mp3_path)/1024:.1f} KB)" + (" + .m4a" if os.path.exists(m4a_path) else "")); ok += 1
         else:
             print(f"   ✗ failed: {g['label']}"); fail += 1
